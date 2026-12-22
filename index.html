@@ -96,7 +96,7 @@
   }
   .fo-faq summary::-webkit-details-marker { display: none; }
   .fo-faq summary::after { content: "+"; position: absolute; right: 6px; top: 12px; font-size: 24px; font-weight: 400; color: #B11217; }
-  .fo-faq details[open] summary::after { content: "\2212"; }
+  .fo-faq details:open summary::after { content: "\2212"; }
   .fo-faq details p { margin: 0 0 16px; color: #BFC3C7; font-size: 16px; }
 
   .fo-final { margin: 40px 0 44px; background: #1a1a1a; border: 1px solid #2a2a2a; border-top: 3px solid #B11217; padding: 28px 20px; text-align: center; }
@@ -135,16 +135,49 @@
     .fo-final { padding: 44px 32px; margin: 56px 0 60px; }
     .fo-final h2 { font-size: 30px; }
   }
+
+  .fo-price-intro { margin: -8px 0 22px; color: #BFC3C7; font-size: 16px; }
+  .fo-plans { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  .fo-plan { position: relative; display: flex; flex-direction: column; background: #1a1a1a; border: 1px solid #2a2a2a; border-top: 3px solid #3a3a3a; padding: 26px 22px 24px; }
+  .fo-plan-top { background: #1d1d1d; border: 2px solid #B11217; border-top: 2px solid #B11217; padding-top: 34px; }
+  .fo-badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: #B11217; color: #EDEDED; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; white-space: nowrap; }
+  .fo-plan-name { margin: 0; font-size: 14px; letter-spacing: 0.16em; font-weight: 700; color: #EDEDED; }
+  .fo-plan-for { margin: 4px 0 16px; color: #BFC3C7; font-size: 14px; }
+  .fo-plan-price { margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid #2a2a2a; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .fo-plan-price strong { font-size: 36px; line-height: 1; color: #EDEDED; font-weight: 700; }
+  .fo-plan-price span { color: #BFC3C7; font-size: 15px; }
+  .fo-plan ul { list-style: none; margin: 0 0 18px; padding: 0; flex: 1 1 auto; }
+  .fo-plan li { position: relative; padding: 0 0 10px 24px; color: #D6D6D6; font-size: 15px; line-height: 1.45; }
+  .fo-plan li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 9px; height: 5px; border-left: 2px solid #B11217; border-bottom: 2px solid #B11217; transform: rotate(-45deg); }
+  .fo-plan-setup { margin: 0 0 18px; padding: 10px 12px; background: #141414; border-left: 2px solid #444; color: #BFC3C7; font-size: 14px; }
+  .fo-plan .fo-cta, .fo-plan .fo-cta-sec { display: block; width: 100%; }
+  .fo-extra { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 22px; }
+  .fo-extra-box { background: #171717; border: 1px solid #2a2a2a; padding: 20px 20px 18px; }
+  .fo-extra-box h3 { margin: 0 0 8px; font-size: 17px; color: #EDEDED; }
+  .fo-extra-box p { margin: 0 0 6px; color: #BFC3C7; font-size: 15px; line-height: 1.5; }
+  .fo-extra-box p:last-child { margin-bottom: 0; }
+  .fo-extra-box strong { color: #EDEDED; }
+  .fo-pilot-prices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .fo-pilot-prices li { background: #121212; border: 1px solid #333; padding: 8px 12px; font-size: 14px; color: #BFC3C7; }
+  .fo-pilot-prices li strong { display: block; color: #EDEDED; font-size: 18px; }
+  .fo-price-note { margin: 16px 0 0; color: #9a9a9a; font-size: 13px; line-height: 1.5; }
+  @media (min-width: 760px) {
+    .fo-plans { grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .fo-plan-top { margin-top: -10px; margin-bottom: -10px; }
+    .fo-extra { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fo-plan-price strong { font-size: 34px; }
+  }
 </style>
 </head>
 <body>
 <div class="fo">
 <header class="fo-header">
     <div class="fo-wrap">
-      <a href="#start" aria-label="FIN-ORIS Start"><img class="fo-logo" src="assets/logo-fin-oris.jpg" alt="FIN-ORIS, Arbeitsname. Finanz- und Organisationsstruktur"></a>
+      <a href="#start" aria-label="FIN-ORIS Start"><img class="fo-logo" src="assets/logo-fin-oris.jpg" alt="FIN-ORIS. Finanz- und Organisationsstruktur"></a>
       <nav class="fo-nav" aria-label="Seiten">
         <a href="#ablauf">So funktioniert es</a>
         <a href="#nutzen">Ihr Nutzen</a>
+        <a href="#preise">Preise</a>
         <a href="#faq">Fragen</a>
         <a class="fo-cta" href="#kontakt">Unverbindliches Erstgespräch</a>
       </nav>
@@ -202,7 +235,83 @@
             <h3>Mehr Zeit für Ihr Kerngeschäft</h3>
             <p>Weniger Büroarbeit am Abend und am Monatsende.</p>
           </article>
+          <article class="fo-tile">
+            <h3>Foto-Upload mit automatischer Einordnung</h3>
+            <p>Belege und Dokumente im Kundenportal fotografieren oder hochladen, dazu E-Mail-Eingang und FIN-ORIS-Box. FIN-ORIS erkennt Dokumenttyp, Kategorie und Monat und legt alles gemeinsam an einem Ort ab.</p>
+          </article>
+          <article class="fo-tile">
+            <h3>Digital unterschreiben im Kundenportal</h3>
+            <p>Freigaben, Aufträge und Vollmachten direkt am Handy oder Computer unterschreiben, mit Zeitstempel, Prüfprotokoll und Nachweis-PDF. Ohne jedes Mal vorbeifahren zu müssen.</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <section class="fo-section" id="preise">
+      <div class="fo-wrap">
+        <h2 class="fo-h2">Klare Preise, passend zu Ihrem Betrieb</h2>
+        <p class="fo-price-intro">Feste Monatspakete nach Umfang. Sie wissen vorher, was es kostet.</p>
+        <div class="fo-plans">
+        <article class="fo-plan">
+          <h3 class="fo-plan-name">START</h3>
+          <p class="fo-plan-for">Selbstständige &amp; Einzelfirmen</p>
+          <p class="fo-plan-price"><strong>CHF 390</strong><span>/ Monat</span></p>
+          <ul>
+            <li>Bis 3 Std. Backoffice-Volumen pro Monat</li>
+            <li>E-Mail-Eingang, Upload &amp; mehrstufige Prüfung</li>
+            <li>Betrags-, MWST-, Dubletten- &amp; Bankabgleich</li>
+            <li>Monatsüberblick &amp; Übergabe an Ihren Treuhänder</li>
+          </ul>
+          <p class="fo-plan-setup">Einmalige Einrichtung: CHF 390</p>
+          <a class="fo-cta-sec" href="https://wa.me/491632381339?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20FIN-ORIS%20START%20%28CHF%20390%2FMonat%29%20und%20m%C3%B6chte%20ein%20Erstgespr%C3%A4ch%20vereinbaren." target="_blank" rel="noopener">START anfragen</a>
+        </article>
+        <article class="fo-plan fo-plan-top">
+          <p class="fo-badge">Empfohlen</p>
+          <h3 class="fo-plan-name">CORE</h3>
+          <p class="fo-plan-for">KMU mit 1–5 Mitarbeitenden</p>
+          <p class="fo-plan-price"><strong>CHF 890</strong><span>/ Monat</span></p>
+          <ul>
+            <li>Bis 8 Std. Backoffice-Volumen pro Monat</li>
+            <li>Alles aus START, plus Nachfassen fehlender Belege</li>
+            <li>Fristen im Blick &amp; klarer Monatsbericht</li>
+            <li>Direkt-Übergabe an Buchhaltung oder Treuhänder</li>
+          </ul>
+          <p class="fo-plan-setup">Einmalige Einrichtung: CHF 790</p>
+          <a class="fo-cta" href="https://wa.me/491632381339?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20FIN-ORIS%20CORE%20%28CHF%20890%2FMonat%29%20und%20m%C3%B6chte%20ein%20Erstgespr%C3%A4ch%20vereinbaren." target="_blank" rel="noopener">CORE anfragen</a>
+        </article>
+        <article class="fo-plan">
+          <h3 class="fo-plan-name">STABILIZE</h3>
+          <p class="fo-plan-for">Grössere Betriebe &amp; hohes Belegvolumen</p>
+          <p class="fo-plan-price"><strong>CHF 1'790</strong><span>/ Monat</span></p>
+          <ul>
+            <li>Bis 16 Std. Backoffice-Volumen pro Monat</li>
+            <li>Alles aus CORE, plus priorisierte Bearbeitung</li>
+            <li>FIN-ORIS-Box inkl. monatlicher Abholung (AG/ZH) enthalten</li>
+            <li>Fester Monats-Check für maximale Planungssicherheit</li>
+          </ul>
+          <p class="fo-plan-setup">Einmalige Einrichtung: CHF 1'290</p>
+          <a class="fo-cta-sec" href="https://wa.me/491632381339?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20FIN-ORIS%20STABILIZE%20%28CHF%201%27790%2FMonat%29%20und%20m%C3%B6chte%20ein%20Erstgespr%C3%A4ch%20vereinbaren." target="_blank" rel="noopener">STABILIZE anfragen</a>
+        </article>
+        </div>
+
+        <div class="fo-extra">
+          <div class="fo-extra-box">
+            <h3>Pilot-Konditionen für die ersten 5 Betriebe</h3>
+            <p>3 Monate zum halben Preis.</p>
+            <ul class="fo-pilot-prices">
+              <li>START<strong>CHF 190</strong>/ Monat</li>
+              <li>CORE<strong>CHF 450</strong>/ Monat</li>
+              <li>STABILIZE<strong>CHF 900</strong>/ Monat</li>
+            </ul>
+          </div>
+          <div class="fo-extra-box">
+            <h3>Optionale Zusätze</h3>
+            <p><strong>FIN-ORIS-Box Abholung</strong> (Region AG/ZH): monatlich CHF 49 · alle 2 Wochen CHF 99 · wöchentlich CHF 199</p>
+            <p><strong>Aufräumen alter Belege</strong> (mit Kostendach): CHF 120 / Std.</p>
+            <p><strong>INTERVENTION</strong> (Notfall &amp; Neuaufbau): individuell auf Anfrage.</p>
+          </div>
+        </div>
+        <p class="fo-price-note">Alle Preise in CHF exkl. allfälliger gesetzlicher MWST (sofern MWST-pflichtig). Keine Steuerberatung, kein Jahresabschluss, keine Zahlungsauslösung – das bleibt bei Ihnen und Ihrem Treuhänder.</p>
       </div>
     </section>
 
@@ -227,6 +336,10 @@
             <p>Auf drei Wegen: per E-Mail an Ihr eigenes Postfach, per Upload oder über die FIN-ORIS-Box. Papierbelege in der Box holen wir in der Region Aargau und Zürich ab. Nach dem Scannen erhalten Sie Ihre Originale zurück.</p>
           </details>
           <details>
+            <summary>Wie funktioniert die digitale Unterschrift?</summary>
+            <p>Im Kundenportal unterschreiben Sie direkt am Handy oder Computer. FIN-ORIS speichert dazu Zeitstempel und Prüfprotokoll, und Sie laden ein Nachweis-PDF herunter. Es handelt sich um eine einfache elektronische Signatur für normale Freigaben und Aufträge. Wo das Gesetz die Schriftform verlangt, ist eine qualifizierte elektronische Signatur nötig.</p>
+          </details>
+          <details>
             <summary>Wie starten wir?</summary>
             <p>Mit einem unverbindlichen Erstgespräch. Wir klären, was bei Ihnen anfällt und wie die Übergabe an Ihre Buchhaltung oder Ihren Treuhänder laufen soll. Danach erhalten Sie einen schriftlichen Vorschlag. Am Anfang betreuen wir nur wenige Pilotkunden.</p>
           </details>
@@ -241,12 +354,12 @@
         <div class="fo-cta-row">
           <a class="fo-cta" href="https://wa.me/491632381339?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20unverbindliches%20Erstgespr%C3%A4ch%20zu%20FIN-ORIS%20vereinbaren." target="_blank" rel="noopener">Erstgespräch per WhatsApp</a>
           <a class="fo-cta-sec" href="tel:+491632381339">Anrufen: +49 163 238 13 39</a>
-          <a class="fo-cta-sec" href="mailto:kamerajch@gmail.com?subject=Unverbindliches%20Erstgespr%C3%A4ch%20FIN-ORIS">E-Mail senden</a>
+          <a class="fo-cta-sec" href="mailto:info@fin-oris.com?subject=Unverbindliches%20Erstgespr%C3%A4ch%20FIN-ORIS">E-Mail senden</a>
         </div>
         <p class="fo-contact">
           <span>FIN-ORIS UG (haftungsbeschränkt)</span>
           <span>Telefon &amp; WhatsApp: <a href="tel:+491632381339">+49 163 238 13 39</a></span>
-          <span>E-Mail: <a href="mailto:kamerajch@gmail.com">kamerajch@gmail.com</a></span>
+          <span>E-Mail: <a href="mailto:info@fin-oris.com">info@fin-oris.com</a></span>
         </p>
       </div>
     </section></div>
@@ -263,7 +376,7 @@
             <p><strong>Firma:</strong> FIN-ORIS UG (haftungsbeschränkt)<br>
             <strong>Vertreten durch:</strong> Ardnan Kameraj<br>
             <strong>Telefon &amp; WhatsApp:</strong> <a href="tel:+491632381339" style="color:#EDEDED;">+49 163 238 13 39</a><br>
-            <strong>E-Mail:</strong> <a href="mailto:kamerajch@gmail.com" style="color:#EDEDED;">kamerajch@gmail.com</a></p>
+            <strong>E-Mail:</strong> <a href="mailto:info@fin-oris.com" style="color:#EDEDED;">info@fin-oris.com</a></p>
           </div>
         </details>
         <details id="datenschutz">
@@ -271,7 +384,7 @@
           <div class="fo-legal-body">
             <p>Informationen zur Datenbearbeitung nach Schweizer Datenschutzgesetz (revDSG) und, soweit Personen in der EU betroffen sind, nach DSGVO.</p>
             <h3>Verantwortliche Stelle</h3>
-            <p>FIN-ORIS UG (haftungsbeschränkt), vertreten durch Ardnan Kameraj, Telefon: +49 163 238 13 39, E-Mail: kamerajch@gmail.com.</p>
+            <p>FIN-ORIS UG (haftungsbeschränkt), vertreten durch Ardnan Kameraj, Telefon: +49 163 238 13 39, E-Mail: info@fin-oris.com.</p>
             <h3>Wozu wir Daten bearbeiten</h3>
             <p>Wenn Sie uns per WhatsApp, Telefon oder E-Mail kontaktieren, bearbeiten wir Ihre Angaben ausschliesslich, um Ihre Anfrage zu beantworten und ein Erstgespräch zu vereinbaren. Nach einem Auftrag bearbeiten wir die für die Leistung nötigen Daten, zum Beispiel Kontaktdaten, Belege und Unterlagen.</p>
             <h3>Auftragsbearbeitung</h3>
