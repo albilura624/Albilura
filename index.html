@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FIN-ORIS – Vorschau-Entwurf</title>
+<style>
+  @page { size: 430px 23000px; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; background: #121212; }
+  .fo {
+    background: #121212;
+    color: #EDEDED;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .fo * { box-sizing: border-box; }
+  .fo-banner {
+    background: #B11217;
+    color: #EDEDED;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .fo-header { border-bottom: 1px solid #2a2a2a; background: #121212; }
+  .fo-header-inner { padding: 16px 20px 12px; }
+  .fo-logo { display: block; width: 230px; height: auto; }
+  .fo-nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: 10px; }
+  .fo-nav a, .fo-footer-link {
+    color: #BFC3C7;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  .fo-nav .fo-cta { margin: 4px 0 0 4px; padding: 8px 14px; font-size: 14px; color: #EDEDED; }
+  .fo-main { padding: 0 20px 40px; }
+  .fo-hero { padding: 36px 0 16px; }
+  .fo-kicker {
+    color: #B11217;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .fo-h1 { font-size: 36px; line-height: 1.15; font-weight: 700; margin: 0 0 18px; color: #EDEDED; }
+  .fo-h2 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; color: #EDEDED; }
+  .fo-h3 { font-size: 18px; line-height: 1.3; margin: 0 0 10px; color: #EDEDED; }
+  .fo-lead { font-size: 19px; color: #BFC3C7; margin: 0 0 22px; }
+  .fo-muted { color: #BFC3C7; }
+  .fo-section { padding: 34px 0 6px; }
+  .fo-section p, .fo-card p { margin: 0 0 16px; color: #EDEDED; }
+  .fo-section p.fo-muted, .fo-card p.fo-muted { color: #BFC3C7; }
+  .fo-chapter {
+    margin: 56px -20px 0;
+    padding: 14px 20px;
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+    background: #1a1a1a;
+    color: #BFC3C7;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .fo-stack { display: flex; flex-direction: column; gap: 16px; margin: 8px 0 22px; }
+  .fo-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 20px 20px 6px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .fo-card p.fo-pack-name { color: #B11217; }
+  .fo-pack-name {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .fo-steps { list-style: none; padding: 0; margin: 0 0 22px; counter-reset: fo-step; }
+  .fo-steps li {
+    counter-increment: fo-step;
+    position: relative;
+    padding: 0 0 20px 52px;
+    color: #EDEDED;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .fo-steps li::before {
+    content: counter(fo-step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 36px; height: 36px;
+    background: #B11217;
+    color: #EDEDED;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .fo-ways-line {
+    color: #EDEDED;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 700;
+    margin: 0 0 18px;
+    padding-left: 14px;
+    border-left: 3px solid #B11217;
+  }
+  .fo-card-accent { border-left: 3px solid #B11217; }
+  .fo-list { margin: 0 0 16px; padding-left: 20px; }
+  .fo-list li { margin: 0 0 8px; }
+  .fo-list-plain { font-size: 18px; }
+  .fo-callout { border-left: 3px solid #B11217; padding: 8px 0 8px 18px; margin: 8px 0 22px; }
+  .fo-cta-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 8px 0 0; }
+  .fo-cta {
+    display: inline-block;
+    background: #B11217;
+    color: #EDEDED;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .fo-cta-ghost {
+    display: inline-block;
+    background: transparent;
+    color: #EDEDED;
+    text-decoration: none;
+    border: 1px solid #BFC3C7;
+    padding: 11px 18px;
+    font-size: 15px;
+  }
+  .fo-form { margin-top: 8px; }
+  .fo-label { display: block; font-size: 14px; color: #BFC3C7; margin: 0 0 6px; }
+  .fo-input {
+    background: #1a1a1a;
+    border: 1px solid #BFC3C7;
+    color: #BFC3C7;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    font-size: 16px;
+    width: 100%;
+  }
+  .fo-textarea { min-height: 110px; }
+  .fo-footer { border-top: 1px solid #2a2a2a; background: #1a1a1a; }
+  .fo-footer-inner { padding: 26px 20px 36px; }
+  .fo-footer-name { letter-spacing: 0.12em; margin: 0 0 6px; }
+  .fo-footer-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+</style>
+</head>
+<body>
+<div class="fo">
+  <div class="fo-banner">Vorschau-Entwurf – noch nicht online, Name vorläufig</div>
+
+  <header class="fo-header">
+    <div class="fo-header-inner">
+      <img class="fo-logo" src="assets/logo-fin-oris.jpg" alt="FIN-ORIS, Arbeitsname. Finanz- und Organisationsstruktur">
+      <nav class="fo-nav" aria-label="Seiten">
+        <a href="#start">Start</a>
+        <a href="#ablauf">So geht es</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#pakete">Pakete</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#faq">FAQ</a>
+        <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fo-main">
+    <!-- START -->
+    <div id="start">
+      <section class="fo-hero">
+        <p class="fo-kicker">Arbeitsname FIN-ORIS</p>
+        <h1 class="fo-h1">Sie schicken. Wir erledigen.</h1>
+        <p class="fo-ways-line">E-Mail, Upload – oder wir holen ab.</p>
+        <p class="fo-lead">
+          Sie schicken uns Belege und Mails in Ihr persönliches Postfach.
+          Als Backoffice-Service bereiten wir Ihre Unterlagen auf – bis zur
+          monatlichen Übergabe an Ihren eigenen Treuhänder oder Steuerberater.
+          Sie sehen auf einen Blick, wie die Firma dasteht, was dringend ist
+          und wer sich kümmert.
+        </p>
+        <div class="fo-cta-row">
+          <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+          <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+        </div>
+      </section>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">Drei Wege, uns Ihre Belege zu schicken</h2>
+        <p>E-Mail, Upload – oder wir holen ab. Jedes Kundenkonto erhält ein eigenes Postfach mit einer eigenen E-Mail-Adresse. Alles landet an einem Ort, Sie müssen nichts sortieren.</p>
+        <div class="fo-stack">
+          <article class="fo-card">
+            <h3 class="fo-h3">1 · E-Mail</h3>
+            <p>Sie erhalten eine eigene E-Mail-Adresse nur für Ihre Belege. Rechnungen einfach weiterleiten.</p>
+          </article>
+          <article class="fo-card">
+            <h3 class="fo-h3">2 · Upload</h3>
+            <p>PDF-Rechnungen und andere Dateien als Anhang oder Datei in Ihr persönliches Postfach schicken.</p>
+          </article>
+          <article class="fo-card fo-card-accent">
+            <h3 class="fo-h3">3 · FIN-ORIS-Box – wir holen ab</h3>
+            <p>Papierbelege einfach in Ihre abschliessbare FIN-ORIS-Box legen. Wir fahren eine regelmässige Runde in der Region Aargau und Zürich und holen sie ab.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="fo-section" id="box">
+        <p class="fo-kicker">Neu: Belegabholung</p>
+        <h2 class="fo-h2">Belegabholung mit der FIN-ORIS-Box</h2>
+        <p>Sie haben Papierbelege und keine Zeit, alles zu fotografieren oder weiterzuleiten? Dann holen wir sie bei Ihnen ab.</p>
+        <ol class="fo-steps">
+          <li><strong>Sie erhalten Ihre FIN-ORIS-Box.</strong> Abschliessbar, mit eigener Nummer und QR-Code, damit jede Box eindeutig Ihrem Konto zugeordnet ist.</li>
+          <li><strong>Sie legen Ihre Papierbelege hinein.</strong> Einfach einwerfen und abschliessen, sortieren müssen Sie nichts.</li>
+          <li><strong>Wir holen ab.</strong> Wir fahren eine regelmässige Runde in der Region Aargau und Zürich: alle zwei Wochen oder monatlich, wöchentlich als Zusatz. Bei jeder Abholung halten wir die Übergabe in einem Protokoll fest.</li>
+          <li><strong>Wir scannen und prüfen.</strong> Danach erhalten Sie Ihre Originale zurück. Vernichtet werden sie nur mit Ihrem schriftlichen OK.</li>
+        </ol>
+        <p class="fo-muted">Ob die Abholung in Ihrem Paket enthalten ist oder als Zusatz dazukommt, klären wir im Erstgespräch.</p>
+      </section>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">So läuft es danach</h2>
+        <ol class="fo-steps">
+          <li><strong>Ihr persönliches Postfach.</strong> Sie erhalten eine eigene E-Mail-Adresse für Ihre Belege. Beleg schicken oder Mail weiterleiten.</li>
+          <li><strong>Wir erfassen es im bestehenden Programm.</strong> Wir benennen, sortieren und erfassen die Unterlagen in dem Programm, das Sie oder Ihr Treuhänder schon nutzen. Die KI vorsortiert. Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem und markiert auffällige oder unklare Belege zur gezielten Klärung.</li>
+          <li><strong>Monatliche Übergabe an Ihren Treuhänder.</strong> Gemeinsamer Zugriff auf dasselbe Programm oder denselben Ordner, oder ein monatliches Paket. Buchhaltung und Steuern macht er, nicht wir.</li>
+        </ol>
+      </section>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">Übergabe an Ihren Treuhänder</h2>
+        <p>
+          Sie müssen Ihrem Treuhänder oder Steuerberater nichts mehr selber
+          zusammensuchen und schicken. Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem die Unterlagen und markiert auffällige oder unklare Belege zur gezielten Klärung. Danach übergeben wir sie
+          ihm monatlich:
+          entweder über denselben Zugang zum Programm bzw. Ordner, den er schon nutzt,
+          oder als monatliches Paket.
+        </p>
+        <p>
+          Dafür bevollmächtigen Sie uns schriftlich, mit Ihrem Treuhänder zu sprechen
+          (Vollmacht). Ausserdem schliessen wir mit Ihnen einen Auftragsbearbeitungsvertrag
+          (ADV) ab. Buchhaltung mit Abschluss, Steuererklärung und Einreichung bleiben
+          bei Ihrem Treuhänder. Wir sind ein Backoffice-Service, kein Steuerberater.
+        </p>
+        <p class="fo-muted">
+          Kein Treuhänder? Wir nennen Ihnen gern Partner. Dieser Vermittlungsservice
+          ist in Planung. Konkrete Namen nennen wir erst, wenn Vereinbarungen feststehen.
+        </p>
+      </section>
+      <div class="fo-cta-row">
+        <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+        <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+      </div>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">Vorher und nachher</h2>
+        <div class="fo-stack">
+          <article class="fo-card">
+            <p class="fo-pack-name">Vorher</p>
+            <h3 class="fo-h3">Das Büro bleibt am Abend liegen</h3>
+            <ul class="fo-list">
+              <li>Tagsüber Baustelle oder Betrieb, abends noch E-Mails</li>
+              <li>Belege suchen, wenn der Treuhänder sie braucht</li>
+              <li>Unsicher, welche Frist läuft</li>
+              <li>Kein klarer Blick aufs Geld</li>
+            </ul>
+          </article>
+          <article class="fo-card">
+            <p class="fo-pack-name">Nachher</p>
+            <h3 class="fo-h3">Sie schicken, wir kümmern uns</h3>
+            <ul class="fo-list">
+              <li>Beleg ins eigene Postfach schicken</li>
+              <li>Wir erfassen alles im bestehenden Programm</li>
+              <li>Ihr Treuhänder erhält monatlich die vorbereiteten und geprüften Unterlagen</li>
+              <li>Sie sehen: Finanzen, Dringendes, wer zuständig ist</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">Was Sie nicht mehr tun müssen</h2>
+        <ul class="fo-list fo-list-plain">
+          <li>Abends Belege zusammensuchen</li>
+          <li>Fristen im Kopf behalten</li>
+          <li>Dem Treuhänder die Unterlagen selber zusammensuchen und schicken</li>
+          <li>Zahlen aus mehreren Orten selber zusammenziehen</li>
+        </ul>
+        <p class="fo-muted">Steuererklärung und Abschluss bleiben bei Ihnen bzw. bei Ihrem Treuhänder. Zahlungen bereiten wir nur vor. Sie geben sie selbst frei, wir lösen nie Zahlungen für Sie aus.</p>
+      </section>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">Ihr Programm bleibt</h2>
+        <p>Wir benennen, sortieren und erfassen die Unterlagen in dem Programm, das Sie oder Ihr Treuhänder schon nutzen. Sie müssen nicht wechseln.</p>
+        <p class="fo-muted">
+          Beispiele in der Schweiz: bexio, KLARA, Banana, Abacus, AbaNinja oder
+          Run my Accounts. In Deutschland und Österreich zum Beispiel DATEV,
+          Lexware Office oder sevDesk. Das sind Beispiele, keine Partnerschaft und
+          keine zugesicherte technische Anbindung.
+        </p>
+      </section>
+
+      <section class="fo-section">
+        <h2 class="fo-h2">KI-gestützte Vorsortierung in Aufbau</h2>
+        <p>
+          Die KI soll uns helfen, Belege zu erkennen, Mails vorzusortieren und an
+          Fristen zu erinnern. Bevor etwas an Sie oder an Ihren Treuhänder geht,
+          prüft ein mehrstufiges automatisches Kontrollsystem die Ergebnisse und markiert auffällige oder unklare Belege zur gezielten Klärung. Einen Zeitpunkt oder eine volle Automatisierung
+          versprechen wir nicht.
+        </p>
+        <p class="fo-muted">Unser Ziel: Kundendaten in der Schweiz oder in der EU speichern. KI setzen wir nur ein, wenn Sie zustimmen.</p>
+      </section>
+    </div>
+
+    <!-- LEISTUNGEN -->
+    <p class="fo-chapter" id="leistungen">Seite: Leistungen</p>
+    <section class="fo-section">
+      <p class="fo-kicker">Leistungen</p>
+      <h1 class="fo-h1">Sie schicken die Sachen. Wir erledigen die Arbeit.</h1>
+      <p class="fo-lead">
+        Wir nehmen Ihnen die Büroarbeit ab, bis zur Übergabe an Ihren Treuhänder.
+        Wir sind ein Backoffice-Service: Wir bereiten vor und übergeben, Steuerberatung bieten wir nicht an.
+      </p>
+      <div class="fo-stack">
+        <article class="fo-card">
+          <h2 class="fo-h3">Finanzübersicht</h2>
+          <p>Einnahmen, Ausgaben, Kosten und verfügbares Geld übersichtlich aufbereiten.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Büro und Post</h2>
+          <p>E-Mails bearbeiten, Belege digital ordnen, Fristen im Blick behalten und offene Punkte nachhalten.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Übergabe an Ihren Treuhänder</h2>
+          <p>Monatlich übergeben wir Ihrem Treuhänder oder Steuerberater die vorbereiteten Unterlagen: über denselben Zugang zum Programm oder Ordner, oder als monatliches Paket. Buchhaltung, Abschluss und Steuern bleiben bei ihm.</p>
+        </article>
+        <article class="fo-card fo-card-accent">
+          <h2 class="fo-h3">Belegabholung mit der FIN-ORIS-Box</h2>
+          <p>Sie legen Ihre Papierbelege in Ihre abschliessbare FIN-ORIS-Box mit Nummer und QR-Code. Wir holen sie auf unserer regelmässigen Runde in der Region Aargau und Zürich ab und protokollieren jede Übergabe. Nach dem Scannen erhalten Sie die Originale zurück; vernichtet werden sie nur mit Ihrem schriftlichen OK.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Organisation</h2>
+          <p>Klären, wer wofür zuständig ist, und dafür sorgen, dass Anfragen und Unterlagen am richtigen Ort landen.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Rückstände und Neuaufbau</h2>
+          <p>Liegengebliebenes abbauen und das Büro bei Bedarf neu aufsetzen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="fo-section">
+      <h2 class="fo-h2">Übergabe an Ihren Treuhänder</h2>
+      <p>
+        Sie müssen Ihrem Treuhänder oder Steuerberater nichts mehr selber
+        zusammensuchen und schicken. Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem die Unterlagen und markiert auffällige oder unklare Belege zur gezielten Klärung. Danach übergeben wir sie
+        ihm monatlich:
+        entweder über denselben Zugang zum Programm bzw. Ordner, den er schon nutzt,
+        oder als monatliches Paket.
+      </p>
+      <p>
+        Dafür bevollmächtigen Sie uns schriftlich, mit Ihrem Treuhänder zu sprechen
+        (Vollmacht). Ausserdem schliessen wir mit Ihnen einen Auftragsbearbeitungsvertrag
+        (ADV) ab. Buchhaltung mit Abschluss, Steuererklärung und Einreichung bleiben
+        bei Ihrem Treuhänder. Wir sind ein Backoffice-Service, kein Steuerberater.
+      </p>
+      <p class="fo-muted">
+        Kein Treuhänder? Wir nennen Ihnen gern Partner. Dieser Vermittlungsservice
+        ist in Planung. Konkrete Namen nennen wir erst, wenn Vereinbarungen feststehen.
+      </p>
+    </section>
+
+    
+
+    
+
+    
+    <section class="fo-section">
+      <h2 class="fo-h2">Ihr Programm bleibt</h2>
+      <p>Wir benennen, sortieren und erfassen die Unterlagen in dem Programm, das Sie oder Ihr Treuhänder schon nutzen. Sie müssen nicht wechseln.</p>
+      <p class="fo-muted">
+        Beispiele in der Schweiz: bexio, KLARA, Banana, Abacus, AbaNinja oder
+        Run my Accounts. In Deutschland und Österreich zum Beispiel DATEV,
+        Lexware Office oder sevDesk. Das sind Beispiele, keine Partnerschaft und
+        keine zugesicherte technische Anbindung.
+      </p>
+    </section>
+
+    <section class="fo-section">
+      <h2 class="fo-h2">KI-gestützte Vorsortierung in Aufbau</h2>
+      <p>
+        Die KI soll uns helfen, Belege zu erkennen, Mails vorzusortieren und an
+        Fristen zu erinnern. Bevor etwas an Sie oder an Ihren Treuhänder geht,
+        prüft ein mehrstufiges automatisches Kontrollsystem die Ergebnisse und markiert auffällige oder unklare Belege zur gezielten Klärung. Einen Zeitpunkt oder eine volle Automatisierung
+        versprechen wir nicht.
+      </p>
+      <p class="fo-muted">Unser Ziel: Kundendaten in der Schweiz oder in der EU speichern. KI setzen wir nur ein, wenn Sie zustimmen.</p>
+    </section>
+
+<div class="fo-callout">
+      <h2 class="fo-h3">Was wir nicht tun</h2>
+      <ul class="fo-list">
+        <li>Keine Steuerberatung und keine Steuererklärungen oder MWST-Abrechnungen einreichen</li>
+        <li>Keine Buchhaltung mit Jahresabschluss und keine Revision</li>
+        <li>Keine Rechtsberatung</li>
+        <li>Keine Zahlungen auslösen. Wir bereiten Zahlungen nur vor, Sie geben sie selbst frei.</li>
+        <li>Kein Kundengeld entgegennehmen oder weiterleiten</li>
+      </ul>
+      <p>Prüfung und Einreichung bleiben Sache Ihres Treuhänders oder Steuerberaters.</p>
+    </div>
+    <div class="fo-cta-row">
+      <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+      <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+    </div>
+
+    <!-- PAKETE -->
+    <p class="fo-chapter" id="pakete">Seite: Pakete</p>
+    <section class="fo-section">
+      <p class="fo-kicker">Pakete</p>
+      <h1 class="fo-h1">Vier Pakete, eine Monatspauschale</h1>
+      <p class="fo-lead">
+        Der Umfang richtet sich danach, wie viel wir im Alltag übernehmen sollen.
+        Den Rahmen und den Preis klären wir im Erstgespräch.
+      </p>
+      <div class="fo-stack">
+        <article class="fo-card">
+          <p class="fo-pack-name">BASIC</p>
+          <h2 class="fo-h3">Ordnung in Ablage und Alltag</h2>
+          <p>Wenn vor allem die Büroarbeit Zeit raubt: Wir sichten den Bestand, ordnen Unterlagen und helfen bei E-Mails.</p>
+        </article>
+        <article class="fo-card">
+          <p class="fo-pack-name">CORE</p>
+          <h2 class="fo-h3">Laufende Unterstützung im Betrieb</h2>
+          <p>Wir halten E-Mails und offene Punkte im Blick, bereiten die Zahlen übersichtlich auf und stellen die Unterlagen für Ihren Treuhänder zusammen. Zahlungen bereiten wir nur vor, auslösen tun Sie.</p>
+        </article>
+        <article class="fo-card">
+          <p class="fo-pack-name">STABILIZE</p>
+          <h2 class="fo-h3">Abläufe klären und Rückstände abbauen</h2>
+          <p>Wenn unklar ist, wer was macht, oder Arbeit liegen bleibt: Wir klären Zuständigkeiten, bauen Rückstände ab und geben Ihnen regelmässig Bescheid.</p>
+        </article>
+        <article class="fo-card">
+          <p class="fo-pack-name">INTERVENTION</p>
+          <h2 class="fo-h3">Neuaufbau in einer akuten Lage</h2>
+          <p>Wenn das Büro feststeckt: Wir greifen befristet ein, setzen Prioritäten und richten die Abläufe neu ein.</p>
+        </article>
+      </div>
+      <div class="fo-cta-row">
+        <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+        <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ABLAUF -->
+    <p class="fo-chapter" id="ablauf">Seite: So geht es</p>
+    <section class="fo-section">
+      <p class="fo-kicker">So geht es</p>
+      <h1 class="fo-h1">Zuerst kurz sprechen, dann einfach schicken</h1>
+      <p class="fo-lead">
+        Im Erstgespräch klären wir, was bei Ihnen liegen bleibt und wie die
+        Übergabe an Ihren Treuhänder laufen soll. Danach schicken Sie nur noch
+        in Ihr Postfach.
+      </p>
+      <h2 class="fo-h2">Im Alltag</h2>
+      <ol class="fo-steps">
+        <li><strong>Ihr persönliches Postfach.</strong> Eigene E-Mail-Adresse für Ihre Belege. Beleg schicken oder Mail weiterleiten.</li>
+        <li><strong>Wir erfassen es im bestehenden Programm.</strong> Benennen, sortieren, erfassen. Die KI vorsortiert. Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem und markiert auffällige oder unklare Belege zur gezielten Klärung.</li>
+        <li><strong>Monatliche Übergabe an Ihren Treuhänder.</strong> Gemeinsamer Zugriff oder monatliches Paket. Buchhaltung und Steuern macht er, nicht wir.</li>
+      </ol>
+    </section>
+
+
+
+
+    <section class="fo-section">
+      <h2 class="fo-h2">Übergabe an Ihren Treuhänder</h2>
+      <p>
+        Sie müssen Ihrem Treuhänder oder Steuerberater nichts mehr selber
+        zusammensuchen und schicken. Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem die Unterlagen und markiert auffällige oder unklare Belege zur gezielten Klärung. Danach übergeben wir sie
+        ihm monatlich:
+        entweder über denselben Zugang zum Programm bzw. Ordner, den er schon nutzt,
+        oder als monatliches Paket.
+      </p>
+      <p>
+        Dafür bevollmächtigen Sie uns schriftlich, mit Ihrem Treuhänder zu sprechen
+        (Vollmacht). Ausserdem schliessen wir mit Ihnen einen Auftragsbearbeitungsvertrag
+        (ADV) ab. Buchhaltung mit Abschluss, Steuererklärung und Einreichung bleiben
+        bei Ihrem Treuhänder. Wir sind ein Backoffice-Service, kein Steuerberater.
+      </p>
+      <p class="fo-muted">
+        Kein Treuhänder? Wir nennen Ihnen gern Partner. Dieser Vermittlungsservice
+        ist in Planung. Konkrete Namen nennen wir erst, wenn Vereinbarungen feststehen.
+      </p>
+    </section>
+
+    <section class="fo-section">
+      <h2 class="fo-h2">Vor dem Start</h2>
+      <ol class="fo-steps">
+        <li><strong>Sie erzählen, wo es hakt.</strong> Zum Beispiel Belege, Mails oder fehlender Überblick.</li>
+        <li><strong>Vollmacht und Vertrag.</strong> Sie bevollmächtigen uns schriftlich, mit Ihrem Treuhänder zu sprechen. Ausserdem unterzeichnen wir einen Auftragsbearbeitungsvertrag (ADV).</li>
+        <li><strong>Sie erhalten einen Vorschlag.</strong> Paket und Monatspauschale schriftlich, bevor etwas startet.</li>
+      </ol>
+      <p>Am Anfang betreuen wir nur wenige Pilotkunden. So bleibt die Arbeit persönlich.</p>
+      <div class="fo-cta-row">
+        <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+        <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- UEBER UNS -->
+    <p class="fo-chapter" id="ueber-uns">Seite: Über uns</p>
+    <section class="fo-section">
+      <p class="fo-kicker">Über uns</p>
+      <h1 class="fo-h1">Ein fester Ansprechpartner, der die Arbeit übernimmt</h1>
+      <p class="fo-lead">Hinter FIN-ORIS steht Ardnan Kameraj. Der Name ist ein Arbeitsname und wird später angepasst.</p>
+      <p>
+        Sie sprechen mit einer Person, die Ihren Betrieb kennt. Der Start ist in der Schweiz
+        geplant, für Kunden in der Schweiz, in Deutschland und in Österreich, zuerst mit
+        wenigen Pilotkunden.
+      </p>
+      <p>
+        Eine KI-gestützte Vorsortierung ist in Aufbau. Zuerst zählt der direkte Service.
+        Weitere Angaben zur Person und zur Firma folgen, sobald sie feststehen.
+      </p>
+      <div class="fo-cta-row">
+        <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+        <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <p class="fo-chapter" id="kontakt">Seite: Kontakt</p>
+    <section class="fo-section">
+      <p class="fo-kicker">Kontakt</p>
+      <h1 class="fo-h1">Erstgespräch buchen</h1>
+      <p class="fo-lead">Schreiben Sie uns kurz, oder rufen Sie an. Im Gespräch klären wir, was liegen bleibt und wie Sie uns die Sachen schicken.</p>
+      <div class="fo-card">
+        <p class="fo-muted">Kontaktdaten – Platzhalter, noch nicht gültig</p>
+        <p>Telefon: [Platzhalter]</p>
+        <p>WhatsApp: [Platzhalter]</p>
+        <p>E-Mail: [Platzhalter]</p>
+        <p>Adresse: [Platzhalter]</p>
+      </div>
+      <div class="fo-form">
+        <span class="fo-label">Name</span>
+        <div class="fo-input">Ihr Name</div>
+        <span class="fo-label">E-Mail</span>
+        <div class="fo-input">Ihre E-Mail</div>
+        <span class="fo-label">Ihr Anliegen</span>
+        <div class="fo-input fo-textarea">Kurz beschreiben, was bei Ihnen liegen bleibt</div>
+        <div class="fo-cta-row">
+          <span class="fo-cta">Erstgespräch buchen</span>
+          <span class="fo-cta-ghost">Kurz anrufen oder WhatsApp</span>
+        </div>
+        <p class="fo-muted" style="font-size:14px;margin-top:12px;">In der Vorschau ist das Formular noch nicht aktiv.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <p class="fo-chapter" id="faq">Seite: FAQ</p>
+    <section class="fo-section">
+      <p class="fo-kicker">FAQ</p>
+      <h1 class="fo-h1">Häufige Fragen</h1>
+      <div class="fo-stack">
+        <article class="fo-card">
+          <h2 class="fo-h3">Wie schicke ich euch die Sachen?</h2>
+          <p>Auf drei Wegen: E-Mail, Upload – oder wir holen ab. Jedes Kundenkonto erhält ein persönliches Postfach mit einer eigenen E-Mail-Adresse. Papierbelege können Sie auch in Ihre FIN-ORIS-Box legen, die wir in der Region Aargau und Zürich abholen. Welcher Weg bei Ihnen passt, legen wir im Erstgespräch fest.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Was passiert mit meinen Originalen?</h2>
+          <p>Wir scannen Ihre Papierbelege und ordnen sie zu. Danach erhalten Sie die Originale zurück. Vernichtet werden sie nur mit Ihrem schriftlichen OK. Das gilt auch für Belege aus Ihrer FIN-ORIS-Box.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Wie oft holen Sie ab?</h2>
+          <p>Wir fahren eine regelmässige Runde in der Region Aargau und Zürich: alle zwei Wochen oder monatlich, je nach Paket enthalten oder optional. Eine wöchentliche Abholung ist als Zusatz möglich. Was für Sie passt, klären wir im Erstgespräch.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Ist die Box sicher?</h2>
+          <p>Die FIN-ORIS-Box ist abschliessbar und trägt eine eigene Nummer und einen QR-Code. So ist jede Box eindeutig Ihrem Konto zugeordnet. Bei jeder Abholung halten wir die Übergabe in einem Protokoll fest. Danach werden die Belege gescannt, und vor der Übergabe an Ihren Treuhänder prüft ein mehrstufiges automatisches Kontrollsystem die Unterlagen und markiert auffällige oder unklare Belege zur gezielten Klärung.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Arbeitet ihr mit meinem Programm?</h2>
+          <p>Wir benennen, sortieren und erfassen die Unterlagen in dem Programm, das Sie oder Ihr Treuhänder schon nutzen. Typische Beispiele in der Schweiz sind bexio, KLARA, Banana, Abacus, AbaNinja oder Run my Accounts; in Deutschland und Österreich etwa DATEV, Lexware Office oder sevDesk. Das sind Beispiele, keine Partnerschaft und keine zugesicherte technische Anbindung.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Wie kommt alles zu meinem Treuhänder?</h2>
+          <p>Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem die Unterlagen und markiert auffällige oder unklare Belege zur gezielten Klärung. Danach übergeben wir sie ihm monatlich: über denselben Zugang zum Programm oder Ordner, oder als monatliches Paket. Buchhaltung mit Abschluss, Steuererklärung und Einreichung bleiben bei ihm.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Darf ich euch mit meinem Treuhänder sprechen lassen?</h2>
+          <p>Ja, aber nur mit Ihrer schriftlichen Vollmacht. Ausserdem schliessen wir mit Ihnen einen Auftragsbearbeitungsvertrag (ADV) ab, bevor wir Personendaten bearbeiten.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Ich habe noch keinen Treuhänder. Könnt ihr einen empfehlen?</h2>
+          <p>Wir nennen Ihnen gern Partner. Dieser Vermittlungsservice ist in Planung. Konkrete Namen nennen wir erst, wenn Vereinbarungen feststehen.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Macht die KI das ganz allein?</h2>
+          <p>Nein. Eine KI-gestützte Vorsortierung ist in Aufbau: Belege erkennen, Mails vorsortieren, an Fristen erinnern. Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem das Ergebnis und markiert auffällige oder unklare Belege zur gezielten Klärung. Unser Ziel: Kundendaten in der Schweiz oder in der EU speichern. KI setzen wir nur ein, wenn Sie zustimmen.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Machen Sie Steuerberatung?</h2>
+          <p>Nein. Wir geben keine Steuerberatung und reichen keine Steuererklärungen oder MWST-Abrechnungen ein. Wir bereiten die Unterlagen vor. Prüfung und Einreichung macht Ihr Treuhänder oder Steuerberater.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Führen Sie die Buchhaltung mit Abschluss?</h2>
+          <p>Nein. Wir ordnen Belege und erstellen Übersichten. Jahresabschluss, Revision und Buchhaltung mit Abschluss gehören nicht zu unserem Angebot.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Lösen Sie Zahlungen für uns aus?</h2>
+          <p>Nein. Wir bereiten Zahlungen nur vor, zum Beispiel als Liste oder Zahlungsdatei. Sie prüfen und geben jede Zahlung selbst in Ihrem E-Banking frei. Wir lösen nie Zahlungen für Sie aus und nehmen kein Kundengeld entgegen.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Was kostet der Service?</h2>
+          <p>Die Pakete sind als Monatspauschale gedacht. Auf dieser Seite stehen bewusst keine Preise. Im Erstgespräch klären wir, was bei Ihnen anfällt und welches Paket dazu passt.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Für wen ist der Service?</h2>
+          <p>Für Selbstständige, Start-ups, Handwerksbetriebe, Familienbetriebe und kleine bis mittlere Firmen in der Schweiz, in Deutschland und in Österreich.</p>
+        </article>
+        <article class="fo-card">
+          <h2 class="fo-h3">Wie starten wir?</h2>
+          <p>Mit einem Erstgespräch, oder Sie rufen kurz an bzw. schreiben per WhatsApp. Am Anfang betreuen wir nur wenige Pilotkunden, damit die Qualität stimmt.</p>
+        </article>
+      </div>
+      <div class="fo-cta-row">
+        <a class="fo-cta" href="#kontakt">Erstgespräch buchen</a>
+        <a class="fo-cta-ghost" href="#kontakt">Kurz anrufen oder WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- IMPRESSUM -->
+    <p class="fo-chapter" id="impressum">Seite: Impressum</p>
+    <section class="fo-section">
+      <p class="fo-kicker">Entwurf</p>
+      <h1 class="fo-h1">Impressum</h1>
+      <p class="fo-muted">
+        Entwurf, noch nicht vollständig. Vor dem Onlinegang durch eine Fachperson prüfen lassen.
+        Angaben mit [Platzhalter] fehlen noch.
+      </p>
+      <div class="fo-card">
+        <p><strong>Anbieter</strong><br>Ardnan Kameraj</p>
+        <p><strong>Firma und Rechtsform</strong><br>[Firmenname GmbH – in Gründung]</p>
+        <p><strong>Adresse</strong><br>[Platzhalter]</p>
+        <p><strong>E-Mail</strong><br>[Platzhalter]</p>
+        <p><strong>Telefon</strong><br>[Platzhalter]</p>
+        <p><strong>UID / MWST</strong><br>[Platzhalter]</p>
+      </div>
+    </section>
+
+    <!-- DATENSCHUTZ -->
+    <p class="fo-chapter" id="datenschutz">Seite: Datenschutz</p>
+    <section class="fo-section">
+      <p class="fo-kicker">Entwurf</p>
+      <h1 class="fo-h1">Datenschutzerklärung</h1>
+      <p class="fo-muted">
+        Entwurf nach revDSG und, soweit Personen in der EU betroffen sind, nach DSGVO.
+        Vor dem Onlinegang durch eine Fachperson prüfen lassen. Angaben mit [Platzhalter] fehlen noch.
+      </p>
+      <h2 class="fo-h3">Verantwortliche Stelle</h2>
+      <p>[Platzhalter: Name, Adresse, E-Mail]. Solange diese Angaben fehlen, ist diese Erklärung nicht vollständig.</p>
+      <h2 class="fo-h3">Wozu wir Daten bearbeiten</h2>
+      <p>
+        Wenn Sie uns schreiben, anrufen oder per WhatsApp kontaktieren, bearbeiten wir
+        Ihre Angaben, um die Anfrage zu beantworten und ein Erstgespräch zu vereinbaren.
+        Nach einem Auftrag bearbeiten wir die für die Leistung nötigen Daten, zum Beispiel
+        Kontaktdaten, Belege und Unterlagen, die Sie uns übergeben.
+      </p>
+      <h2 class="fo-h3">Auftragsbearbeitung</h2>
+      <p>
+        Mit jedem Kunden schliessen wir einen Auftragsbearbeitungsvertrag (ADV) ab,
+        bevor wir in seinem Auftrag Personendaten bearbeiten. Für den Kontakt mit Ihrem Treuhänder
+        brauchen wir Ihre schriftliche Vollmacht. Wir arbeiten mit eigenen Zugängen, nach
+        Möglichkeit mit Leserechten und mit Zwei-Faktor-Anmeldung. Kunden-Passwörter
+        verlangen wir nicht.
+      </p>
+      <h2 class="fo-h3">Speicherort und KI</h2>
+      <p>
+        Unser Ziel ist es, Kundendaten in der Schweiz oder in der EU zu speichern.
+        Wo genau sie gespeichert werden, legen wir vor dem Start fest und halten es
+        im Auftragsbearbeitungsvertrag fest. Eine
+        KI-gestützte Vorsortierung ist in Aufbau. KI-Werkzeuge setzen wir nur ein,
+        wenn Sie zugestimmt haben und der Einsatz im Vertrag festgehalten ist.
+        Vor der Übergabe prüft ein mehrstufiges automatisches Kontrollsystem die Ergebnisse und markiert auffällige oder unklare Belege zur gezielten Klärung.
+      </p>
+      <h2 class="fo-h3">Ihre Rechte</h2>
+      <p>
+        Sie können Auskunft, Berichtigung oder Löschung verlangen, soweit keine gesetzliche
+        Pflicht zur Aufbewahrung entgegensteht. Personen in der EU haben zusätzlich die
+        Rechte nach der DSGVO, einschliesslich Beschwerde bei einer Aufsichtsbehörde.
+      </p>
+      <h2 class="fo-h3">Diese Vorschau</h2>
+      <p>Diese Seite ist eine private Vorschau ohne öffentliches Tracking. Das Kontaktformular ist in der Vorschau nicht aktiv und sendet keine Daten.</p>
+    </section>
+  </main>
+
+  <footer class="fo-footer">
+    <div class="fo-footer-inner">
+      <p class="fo-footer-name">FIN-ORIS</p>
+      <p class="fo-muted">Arbeitsname · Sie schicken. Wir erledigen. · Vorschau, noch nicht online</p>
+      <div class="fo-footer-links">
+        <a class="fo-footer-link" href="#impressum">Impressum</a>
+        <a class="fo-footer-link" href="#datenschutz">Datenschutz</a>
+        <a class="fo-footer-link" href="#faq">FAQ</a>
+        <a class="fo-footer-link" href="#kontakt">Erstgespräch buchen</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
